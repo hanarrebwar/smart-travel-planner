@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Travel Planner</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-title="tripForm.createTitle">
+<div id="nav"></div>
+<main class="container">
+  <div class="page-head"><h1 id="form-title" data-i18n="tripForm.createTitle"></h1></div>
+  <div class="grid grid-2">
+  <form id="trip-form" class="card form" novalidate>
+    <div><label for="destination" data-i18n="field.destination"></label><input id="destination" name="destination" list="dest-list" maxlength="200" autocomplete="off" data-i18n-placeholder="ph.destination"><datalist id="dest-list"></datalist></div>
+    <div><label for="origin_city" data-i18n="field.origin"></label><select id="origin_city" name="origin_city"></select></div>
+    <div class="two">
+      <div><label for="start_date" data-i18n="field.startDate"></label><input id="start_date" name="start_date" type="date"></div>
+      <div><label for="end_date" data-i18n="field.endDate"></label><input id="end_date" name="end_date" type="date"></div>
+    </div>
+    <div><label for="travel_companions" data-i18n="field.companions"></label><input id="travel_companions" name="travel_companions" data-i18n-placeholder="ph.companions"></div>
+    <div class="two">
+      <div><label for="budget"><span data-i18n="field.budget"></span> (<span data-i18n="currency"></span>)</label><input id="budget" name="budget" inputmode="decimal" data-i18n-placeholder="ph.budget"></div>
+      <div><label for="alert_threshold" data-i18n="field.threshold"></label><input id="alert_threshold" name="alert_threshold" type="number" min="1" max="200" value="100"><div class="hint" data-i18n="hint.threshold"></div></div>
+    </div>
+    <div><label for="description" data-i18n="field.description"></label><textarea id="description" name="description"></textarea></div>
+    <div class="row"><button class="btn" type="submit" id="save-btn" data-i18n="tripForm.save"></button><a class="btn secondary" href="/trips.html" data-i18n="btn.cancel"></a></div>
+  </form>
+  <aside><div class="card" id="tips-card"><h2 data-i18n="tips.title"></h2><div id="tips"><p class="muted" data-i18n="tips.empty"></p></div></div></aside>
+  </div>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/pages/trip-form.js"></script>
+</body>
+</html>

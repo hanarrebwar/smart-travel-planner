@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Travel Planner</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script src="/vendor/leaflet/leaflet.js"></script>
+</head>
+<body data-title="map.title">
+<div id="nav"></div>
+<main class="container">
+  <div id="trip-bar"></div>
+  <div class="page-head"><h1 data-i18n="map.title"></h1>
+    <div class="row"><select id="day-filter" style="width:auto"></select><button class="btn" id="route-btn" data-i18n="map.showRoute"></button></div></div>
+  <div id="map-msg"></div>
+  <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)" id="map-grid">
+    <div id="map"></div>
+    <div class="card"><h2 data-i18n="map.stops"></h2><ol id="stops"></ol><div id="route-info"></div></div>
+  </div>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/pages/map.js"></script>
+</body>
+</html>

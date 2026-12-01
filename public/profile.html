@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Travel Planner</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-title="profile.title">
+<div id="nav"></div>
+<main class="container">
+  <div class="page-head"><h1 data-i18n="profile.title"></h1></div>
+  <div class="grid grid-2">
+    <form id="profile-form" class="card form" novalidate>
+      <h2 data-i18n="profile.personal"></h2>
+      <div><label for="full_name" data-i18n="field.fullName"></label><input id="full_name" name="full_name" maxlength="100"></div>
+      <div><label for="email" data-i18n="field.email"></label><input id="email" name="email" type="email" maxlength="150"></div>
+      <div><label for="travel_preferences" data-i18n="field.preferences"></label><input id="travel_preferences" name="travel_preferences" data-i18n-placeholder="ph.preferences"></div>
+      <div><label data-i18n="field.language"></label><div id="lang-holder"></div></div>
+      <button class="btn" type="submit" data-i18n="btn.saveChanges"></button>
+    </form>
+    <form id="password-form" class="card form" novalidate>
+      <h2 data-i18n="profile.changePassword"></h2>
+      <div><label for="current_password" data-i18n="field.currentPassword"></label><input id="current_password" name="current_password" type="password" autocomplete="current-password"></div>
+      <div><label for="new_password" data-i18n="field.newPassword"></label><input id="new_password" name="new_password" type="password" autocomplete="new-password"><div class="hint" data-i18n="hint.password"></div></div>
+      <div><label for="confirm_password" data-i18n="field.confirmPassword"></label><input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password"></div>
+      <button class="btn" type="submit" data-i18n="profile.updatePassword"></button>
+    </form>
+  </div>
+  <section class="card"><h2 data-i18n="profile.myTrips"></h2><div id="my-trips"></div></section>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/pages/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Travel Planner</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-title="dashboard.title">
+<div id="nav"></div>
+<main class="container">
+  <div class="page-head"><h1 id="welcome"></h1><a class="btn" href="/trip-form.html" data-i18n="trips.create"></a></div>
+  <div class="grid grid-4" id="stats"></div>
+  <div class="grid grid-2" style="margin-top:16px">
+    <section class="card"><h2 data-i18n="dashboard.upcoming"></h2><div id="upcoming"></div></section>
+    <section class="card"><h2 data-i18n="dashboard.recentExpenses"></h2><div id="recent"></div></section>
+  </div>
+  <section class="card"><h2 data-i18n="dashboard.quick"></h2>
+    <div class="row">
+      <a class="btn secondary" href="/trips.html" data-i18n="nav.trips"></a>
+      <a class="btn secondary" href="/itinerary.html" data-i18n="nav.itinerary"></a>
+      <a class="btn secondary" href="/expenses.html" data-i18n="nav.expenses"></a>
+      <a class="btn secondary" href="/budget.html" data-i18n="nav.budget"></a>
+      <a class="btn secondary" href="/map.html" data-i18n="nav.map"></a>
+      <a class="btn secondary" href="/notifications.html" data-i18n="nav.notifications"></a>
+      <a class="btn secondary" href="/ai.html" data-i18n="nav.ai"></a>
+    </div>
+  </section>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/pages/dashboard.js"></script>
+</body>
+</html>

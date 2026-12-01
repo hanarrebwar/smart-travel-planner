@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Travel Planner</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-title="ai.title">
+<div id="nav"></div>
+<main class="container">
+  <div id="trip-bar"></div>
+  <div class="page-head"><h1 data-i18n="ai.title"></h1><button class="btn" id="gen-btn" data-i18n="ai.generate"></button></div>
+  <p class="muted" data-i18n="ai.intro"></p>
+  <section class="card"><h2 data-i18n="ai.recommendations"></h2><div id="recs"><p class="muted" data-i18n="ai.clickGenerate"></p></div></section>
+  <section class="card"><h2 data-i18n="ai.plan"></h2><p class="muted small" data-i18n="ai.planIntro"></p><div id="plan"></div></section>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/pages/ai.js"></script>
+</body>
+</html>

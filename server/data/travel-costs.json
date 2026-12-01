@@ -1,0 +1,1666 @@
+{
+  "meta": {
+    "currency": "IQD",
+    "note": "Typical prices collected as a starter dataset for the rule-based engine. They are estimates, not live prices.",
+    "updated": "2026-12-01"
+  },
+  "seasons": {
+    "domestic": {
+      "out": [
+        1,
+        1,
+        1,
+        1.05,
+        1,
+        1.1,
+        1.15,
+        1.1,
+        1,
+        1,
+        1,
+        1.05
+      ],
+      "ret": [
+        1,
+        1,
+        1,
+        1.05,
+        1,
+        1.1,
+        1.15,
+        1.1,
+        1,
+        1,
+        1,
+        1.05
+      ]
+    },
+    "mideast": {
+      "out": [
+        0.9,
+        0.85,
+        0.95,
+        1,
+        1.05,
+        1.25,
+        1.4,
+        1.35,
+        1,
+        0.95,
+        0.9,
+        1.1
+      ],
+      "ret": [
+        0.95,
+        0.85,
+        0.9,
+        1,
+        1,
+        1.1,
+        1.25,
+        1.4,
+        1.3,
+        0.95,
+        0.9,
+        1.05
+      ]
+    },
+    "gulf": {
+      "out": [
+        1.2,
+        1.1,
+        1.05,
+        1,
+        0.9,
+        0.95,
+        1.1,
+        1.05,
+        0.9,
+        1,
+        1.1,
+        1.3
+      ],
+      "ret": [
+        1.25,
+        1.1,
+        1.05,
+        1,
+        0.9,
+        0.9,
+        1,
+        1.15,
+        1,
+        1,
+        1.05,
+        1.2
+      ]
+    },
+    "europe": {
+      "out": [
+        0.85,
+        0.8,
+        0.9,
+        1,
+        1.05,
+        1.3,
+        1.45,
+        1.4,
+        1.05,
+        0.95,
+        0.85,
+        1.15
+      ],
+      "ret": [
+        0.9,
+        0.8,
+        0.85,
+        1,
+        1,
+        1.15,
+        1.35,
+        1.45,
+        1.25,
+        0.95,
+        0.85,
+        1.1
+      ]
+    },
+    "asia": {
+      "out": [
+        1.1,
+        1,
+        0.95,
+        1,
+        0.9,
+        1,
+        1.15,
+        1.15,
+        0.9,
+        0.95,
+        1.05,
+        1.25
+      ],
+      "ret": [
+        1.2,
+        1.05,
+        0.95,
+        1,
+        0.9,
+        0.95,
+        1.1,
+        1.2,
+        0.95,
+        0.95,
+        1,
+        1.15
+      ]
+    }
+  },
+  "origins": {
+    "Erbil": {
+      "names": {
+        "en": "Erbil",
+        "ar": "أربيل",
+        "ckb": "هەولێر"
+      },
+      "airport": "EBL",
+      "lat": 36.1911,
+      "lng": 44.0092,
+      "flight_factor": 1,
+      "aliases": [
+        "hawler",
+        "arbil",
+        "irbil"
+      ]
+    },
+    "Sulaymaniyah": {
+      "names": {
+        "en": "Sulaymaniyah",
+        "ar": "السليمانية",
+        "ckb": "سلێمانی"
+      },
+      "airport": "ISU",
+      "lat": 35.5613,
+      "lng": 45.4374,
+      "flight_factor": 1.08,
+      "aliases": [
+        "slemani",
+        "sulaimani",
+        "suleimaniyah"
+      ]
+    },
+    "Baghdad": {
+      "names": {
+        "en": "Baghdad",
+        "ar": "بغداد",
+        "ckb": "بەغدا"
+      },
+      "airport": "BGW",
+      "lat": 33.3152,
+      "lng": 44.3661,
+      "flight_factor": 0.95,
+      "aliases": []
+    },
+    "Basra": {
+      "names": {
+        "en": "Basra",
+        "ar": "البصرة",
+        "ckb": "بەسرە"
+      },
+      "airport": "BSR",
+      "lat": 30.5085,
+      "lng": 47.7804,
+      "flight_factor": 1.05,
+      "aliases": [
+        "basrah"
+      ]
+    },
+    "Najaf": {
+      "names": {
+        "en": "Najaf",
+        "ar": "النجف",
+        "ckb": "نەجەف"
+      },
+      "airport": "NJF",
+      "lat": 32.0259,
+      "lng": 44.3462,
+      "flight_factor": 1,
+      "aliases": []
+    },
+    "Duhok": {
+      "names": {
+        "en": "Duhok",
+        "ar": "دهوك",
+        "ckb": "دهۆک"
+      },
+      "airport": "EBL",
+      "lat": 36.8669,
+      "lng": 42.9503,
+      "flight_factor": 1,
+      "aliases": [
+        "dohuk",
+        "dahuk"
+      ],
+      "note": "Flights leave from Erbil airport (about 2.5 hours by road)."
+    }
+  },
+  "countries": {
+    "IQ": {
+      "names": {
+        "en": "Iraq",
+        "ar": "العراق",
+        "ckb": "عێراق"
+      },
+      "season": "domestic",
+      "transport": {
+        "taxi_base": 3000,
+        "taxi_per_km": 750,
+        "bus": 1000,
+        "metro": null,
+        "airport_cheap": null,
+        "airport_taxi": 20000,
+        "intercity_bus_per_km": 45,
+        "intercity_taxi_per_km": 90
+      }
+    },
+    "TR": {
+      "names": {
+        "en": "Turkey",
+        "ar": "تركيا",
+        "ckb": "تورکیا"
+      },
+      "season": "mideast",
+      "transport": {
+        "taxi_base": 2500,
+        "taxi_per_km": 1400,
+        "bus": 1100,
+        "metro": 1100,
+        "airport_cheap": 7000,
+        "airport_taxi": 45000
+      }
+    },
+    "AE": {
+      "names": {
+        "en": "United Arab Emirates",
+        "ar": "الإمارات",
+        "ckb": "ئیمارات"
+      },
+      "season": "gulf",
+      "transport": {
+        "taxi_base": 4700,
+        "taxi_per_km": 870,
+        "bus": 1600,
+        "metro": 1600,
+        "airport_cheap": 1600,
+        "airport_taxi": 30000
+      }
+    },
+    "JO": {
+      "names": {
+        "en": "Jordan",
+        "ar": "الأردن",
+        "ckb": "ئوردن"
+      },
+      "season": "mideast",
+      "transport": {
+        "taxi_base": 700,
+        "taxi_per_km": 600,
+        "bus": 1000,
+        "metro": null,
+        "airport_cheap": 6800,
+        "airport_taxi": 45000
+      }
+    },
+    "LB": {
+      "names": {
+        "en": "Lebanon",
+        "ar": "لبنان",
+        "ckb": "لوبنان"
+      },
+      "season": "mideast",
+      "transport": {
+        "taxi_base": 3000,
+        "taxi_per_km": 1200,
+        "bus": 1500,
+        "metro": null,
+        "airport_cheap": null,
+        "airport_taxi": 30000
+      }
+    },
+    "EG": {
+      "names": {
+        "en": "Egypt",
+        "ar": "مصر",
+        "ckb": "میسر"
+      },
+      "season": "mideast",
+      "transport": {
+        "taxi_base": 300,
+        "taxi_per_km": 300,
+        "bus": 400,
+        "metro": 600,
+        "airport_cheap": 2000,
+        "airport_taxi": 12000
+      }
+    },
+    "IR": {
+      "names": {
+        "en": "Iran",
+        "ar": "إيران",
+        "ckb": "ئێران"
+      },
+      "season": "mideast",
+      "transport": {
+        "taxi_base": 1000,
+        "taxi_per_km": 300,
+        "bus": 200,
+        "metro": 300,
+        "airport_cheap": 1500,
+        "airport_taxi": 10000
+      }
+    },
+    "GE": {
+      "names": {
+        "en": "Georgia",
+        "ar": "جورجيا",
+        "ckb": "جۆرجیا"
+      },
+      "season": "europe",
+      "transport": {
+        "taxi_base": 2700,
+        "taxi_per_km": 650,
+        "bus": 540,
+        "metro": 540,
+        "airport_cheap": 540,
+        "airport_taxi": 16000
+      }
+    },
+    "AZ": {
+      "names": {
+        "en": "Azerbaijan",
+        "ar": "أذربيجان",
+        "ckb": "ئازەربایجان"
+      },
+      "season": "europe",
+      "transport": {
+        "taxi_base": 2600,
+        "taxi_per_km": 700,
+        "bus": 520,
+        "metro": 520,
+        "airport_cheap": 1150,
+        "airport_taxi": 22000
+      }
+    },
+    "QA": {
+      "names": {
+        "en": "Qatar",
+        "ar": "قطر",
+        "ckb": "قەتەر"
+      },
+      "season": "gulf",
+      "transport": {
+        "taxi_base": 5000,
+        "taxi_per_km": 800,
+        "bus": 1200,
+        "metro": 1200,
+        "airport_cheap": 1200,
+        "airport_taxi": 22000
+      }
+    },
+    "SA": {
+      "names": {
+        "en": "Saudi Arabia",
+        "ar": "السعودية",
+        "ckb": "سعودیە"
+      },
+      "season": "gulf",
+      "transport": {
+        "taxi_base": 4700,
+        "taxi_per_km": 900,
+        "bus": 1560,
+        "metro": 1560,
+        "airport_cheap": 1560,
+        "airport_taxi": 35000
+      }
+    },
+    "GB": {
+      "names": {
+        "en": "United Kingdom",
+        "ar": "المملكة المتحدة",
+        "ckb": "بەریتانیا"
+      },
+      "season": "europe",
+      "transport": {
+        "taxi_base": 7000,
+        "taxi_per_km": 4500,
+        "bus": 3100,
+        "metro": 5200,
+        "airport_cheap": 24600,
+        "airport_taxi": 140000
+      }
+    },
+    "FR": {
+      "names": {
+        "en": "France",
+        "ar": "فرنسا",
+        "ckb": "فەرەنسا"
+      },
+      "season": "europe",
+      "transport": {
+        "taxi_base": 6500,
+        "taxi_per_km": 2000,
+        "bus": 3900,
+        "metro": 3900,
+        "airport_cheap": 20300,
+        "airport_taxi": 87000
+      }
+    },
+    "DE": {
+      "names": {
+        "en": "Germany",
+        "ar": "ألمانيا",
+        "ckb": "ئەڵمانیا"
+      },
+      "season": "europe",
+      "transport": {
+        "taxi_base": 6200,
+        "taxi_per_km": 3700,
+        "bus": 5500,
+        "metro": 5500,
+        "airport_cheap": 7300,
+        "airport_taxi": 70000
+      }
+    },
+    "IT": {
+      "names": {
+        "en": "Italy",
+        "ar": "إيطاليا",
+        "ckb": "ئیتاڵیا"
+      },
+      "season": "europe",
+      "transport": {
+        "taxi_base": 5500,
+        "taxi_per_km": 2000,
+        "bus": 2300,
+        "metro": 2300,
+        "airport_cheap": 21800,
+        "airport_taxi": 86000
+      }
+    },
+    "MY": {
+      "names": {
+        "en": "Malaysia",
+        "ar": "ماليزيا",
+        "ckb": "مالیزیا"
+      },
+      "season": "asia",
+      "transport": {
+        "taxi_base": 1000,
+        "taxi_per_km": 400,
+        "bus": 500,
+        "metro": 750,
+        "airport_cheap": 17000,
+        "airport_taxi": 25000
+      }
+    },
+    "TH": {
+      "names": {
+        "en": "Thailand",
+        "ar": "تايلاند",
+        "ckb": "تایلەند"
+      },
+      "season": "asia",
+      "transport": {
+        "taxi_base": 1400,
+        "taxi_per_km": 300,
+        "bus": 600,
+        "metro": 1400,
+        "airport_cheap": 1800,
+        "airport_taxi": 16000
+      }
+    }
+  },
+  "cities": {
+    "erbil": {
+      "country": "IQ",
+      "names": {
+        "en": "Erbil",
+        "ar": "أربيل",
+        "ckb": "هەولێر"
+      },
+      "lat": 36.1911,
+      "lng": 44.0092,
+      "flight_from_erbil": null,
+      "flight_hours": 0,
+      "hotel": [
+        45000,
+        90000
+      ],
+      "food": [
+        20000,
+        40000
+      ],
+      "attractions": [
+        {
+          "name": "Erbil Citadel",
+          "lat": 36.1912,
+          "lng": 44.0091,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Qaysari Bazaar",
+          "lat": 36.1898,
+          "lng": 44.0108,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Sami Abdulrahman Park",
+          "lat": 36.2005,
+          "lng": 43.9864,
+          "fee": 0,
+          "hours": 2
+        }
+      ],
+      "aliases": [
+        "hawler",
+        "arbil",
+        "irbil"
+      ]
+    },
+    "sulaymaniyah": {
+      "country": "IQ",
+      "names": {
+        "en": "Sulaymaniyah",
+        "ar": "السليمانية",
+        "ckb": "سلێمانی"
+      },
+      "lat": 35.5613,
+      "lng": 45.4374,
+      "flight_from_erbil": null,
+      "flight_hours": 0,
+      "hotel": [
+        40000,
+        80000
+      ],
+      "food": [
+        18000,
+        38000
+      ],
+      "attractions": [
+        {
+          "name": "Amna Suraka Museum",
+          "lat": 35.5627,
+          "lng": 45.4316,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Azadi Park",
+          "lat": 35.558,
+          "lng": 45.421,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Goizha Mountain viewpoint",
+          "lat": 35.5775,
+          "lng": 45.4627,
+          "fee": 0,
+          "hours": 2
+        }
+      ],
+      "aliases": [
+        "slemani",
+        "sulaimani",
+        "suleimaniyah"
+      ]
+    },
+    "baghdad": {
+      "country": "IQ",
+      "names": {
+        "en": "Baghdad",
+        "ar": "بغداد",
+        "ckb": "بەغدا"
+      },
+      "lat": 33.3152,
+      "lng": 44.3661,
+      "flight_from_erbil": 130000,
+      "flight_hours": 1,
+      "hotel": [
+        50000,
+        100000
+      ],
+      "food": [
+        20000,
+        40000
+      ],
+      "attractions": [
+        {
+          "name": "Iraq Museum",
+          "lat": 33.3283,
+          "lng": 44.3854,
+          "fee": 5000,
+          "hours": 2.5
+        },
+        {
+          "name": "Al-Mutanabbi Street",
+          "lat": 33.3404,
+          "lng": 44.3895,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Abu Nuwas Street",
+          "lat": 33.31,
+          "lng": 44.41,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": []
+    },
+    "duhok": {
+      "country": "IQ",
+      "names": {
+        "en": "Duhok",
+        "ar": "دهوك",
+        "ckb": "دهۆک"
+      },
+      "lat": 36.8669,
+      "lng": 42.9503,
+      "flight_from_erbil": null,
+      "flight_hours": 0,
+      "hotel": [
+        40000,
+        75000
+      ],
+      "food": [
+        18000,
+        35000
+      ],
+      "attractions": [
+        {
+          "name": "Duhok Dam",
+          "lat": 36.8817,
+          "lng": 42.9858,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Delal Bridge (Zakho)",
+          "lat": 37.1442,
+          "lng": 42.6706,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": [
+        "dohuk",
+        "dahuk"
+      ]
+    },
+    "basra": {
+      "country": "IQ",
+      "names": {
+        "en": "Basra",
+        "ar": "البصرة",
+        "ckb": "بەسرە"
+      },
+      "lat": 30.5085,
+      "lng": 47.7804,
+      "flight_from_erbil": 175000,
+      "flight_hours": 1.5,
+      "hotel": [
+        50000,
+        95000
+      ],
+      "food": [
+        20000,
+        40000
+      ],
+      "attractions": [
+        {
+          "name": "Basra Corniche (Shatt al-Arab)",
+          "lat": 30.515,
+          "lng": 47.842,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Basra Museum",
+          "lat": 30.5267,
+          "lng": 47.8333,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": [
+        "basrah"
+      ]
+    },
+    "najaf": {
+      "country": "IQ",
+      "names": {
+        "en": "Najaf",
+        "ar": "النجف",
+        "ckb": "نەجەف"
+      },
+      "lat": 32.0259,
+      "lng": 44.3462,
+      "flight_from_erbil": 150000,
+      "flight_hours": 1.25,
+      "hotel": [
+        35000,
+        70000
+      ],
+      "food": [
+        15000,
+        30000
+      ],
+      "attractions": [
+        {
+          "name": "Imam Ali Shrine",
+          "lat": 31.996,
+          "lng": 44.3146,
+          "fee": 0,
+          "hours": 2
+        }
+      ],
+      "aliases": []
+    },
+    "istanbul": {
+      "country": "TR",
+      "names": {
+        "en": "Istanbul",
+        "ar": "إسطنبول",
+        "ckb": "ئەستەنبوڵ"
+      },
+      "lat": 41.0082,
+      "lng": 28.9784,
+      "flight_from_erbil": 220000,
+      "flight_hours": 2.75,
+      "hotel": [
+        75000,
+        150000
+      ],
+      "food": [
+        30000,
+        60000
+      ],
+      "attractions": [
+        {
+          "name": "Hagia Sophia",
+          "lat": 41.0086,
+          "lng": 28.9802,
+          "fee": 39000,
+          "hours": 1.5
+        },
+        {
+          "name": "Topkapi Palace",
+          "lat": 41.0115,
+          "lng": 28.9834,
+          "fee": 105000,
+          "hours": 2.5
+        },
+        {
+          "name": "Grand Bazaar",
+          "lat": 41.0107,
+          "lng": 28.9681,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Galata Tower",
+          "lat": 41.0256,
+          "lng": 28.9741,
+          "fee": 46000,
+          "hours": 1
+        }
+      ],
+      "aliases": [
+        "istanbol",
+        "stanbul"
+      ]
+    },
+    "antalya": {
+      "country": "TR",
+      "names": {
+        "en": "Antalya",
+        "ar": "أنطاليا",
+        "ckb": "ئەنتاڵیا"
+      },
+      "lat": 36.8969,
+      "lng": 30.7133,
+      "flight_from_erbil": 250000,
+      "flight_hours": 4.5,
+      "hotel": [
+        65000,
+        140000
+      ],
+      "food": [
+        28000,
+        55000
+      ],
+      "attractions": [
+        {
+          "name": "Kaleici Old Town",
+          "lat": 36.8841,
+          "lng": 30.7056,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Duden Waterfalls",
+          "lat": 36.8513,
+          "lng": 30.7835,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Konyaalti Beach",
+          "lat": 36.8604,
+          "lng": 30.6378,
+          "fee": 0,
+          "hours": 3
+        }
+      ],
+      "aliases": []
+    },
+    "ankara": {
+      "country": "TR",
+      "names": {
+        "en": "Ankara",
+        "ar": "أنقرة",
+        "ckb": "ئەنقەرە"
+      },
+      "lat": 39.9334,
+      "lng": 32.8597,
+      "flight_from_erbil": 230000,
+      "flight_hours": 3.5,
+      "hotel": [
+        60000,
+        120000
+      ],
+      "food": [
+        25000,
+        50000
+      ],
+      "attractions": [
+        {
+          "name": "Anitkabir",
+          "lat": 39.925,
+          "lng": 32.8369,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Ankara Castle",
+          "lat": 39.941,
+          "lng": 32.8647,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": []
+    },
+    "trabzon": {
+      "country": "TR",
+      "names": {
+        "en": "Trabzon",
+        "ar": "طرابزون",
+        "ckb": "تەرابزۆن"
+      },
+      "lat": 41.0027,
+      "lng": 39.7168,
+      "flight_from_erbil": 290000,
+      "flight_hours": 4.5,
+      "hotel": [
+        55000,
+        110000
+      ],
+      "food": [
+        25000,
+        45000
+      ],
+      "attractions": [
+        {
+          "name": "Sumela Monastery",
+          "lat": 40.6901,
+          "lng": 39.6584,
+          "fee": 29000,
+          "hours": 2.5
+        },
+        {
+          "name": "Uzungol Lake",
+          "lat": 40.6197,
+          "lng": 40.2903,
+          "fee": 0,
+          "hours": 3
+        }
+      ],
+      "aliases": []
+    },
+    "dubai": {
+      "country": "AE",
+      "names": {
+        "en": "Dubai",
+        "ar": "دبي",
+        "ckb": "دوبەی"
+      },
+      "lat": 25.2048,
+      "lng": 55.2708,
+      "flight_from_erbil": 260000,
+      "flight_hours": 2.5,
+      "hotel": [
+        110000,
+        230000
+      ],
+      "food": [
+        40000,
+        85000
+      ],
+      "attractions": [
+        {
+          "name": "Burj Khalifa",
+          "lat": 25.1972,
+          "lng": 55.2744,
+          "fee": 67000,
+          "hours": 1.5
+        },
+        {
+          "name": "The Dubai Mall",
+          "lat": 25.1985,
+          "lng": 55.2796,
+          "fee": 0,
+          "hours": 3
+        },
+        {
+          "name": "Al Fahidi & Dubai Creek",
+          "lat": 25.2637,
+          "lng": 55.2972,
+          "fee": 0,
+          "hours": 2
+        }
+      ],
+      "aliases": []
+    },
+    "amman": {
+      "country": "JO",
+      "names": {
+        "en": "Amman",
+        "ar": "عمّان",
+        "ckb": "عەممان"
+      },
+      "lat": 31.9454,
+      "lng": 35.9284,
+      "flight_from_erbil": 245000,
+      "flight_hours": 2,
+      "hotel": [
+        65000,
+        130000
+      ],
+      "food": [
+        30000,
+        55000
+      ],
+      "attractions": [
+        {
+          "name": "Amman Citadel",
+          "lat": 31.9545,
+          "lng": 35.9341,
+          "fee": 6100,
+          "hours": 1.5
+        },
+        {
+          "name": "Roman Theatre",
+          "lat": 31.9516,
+          "lng": 35.9393,
+          "fee": 4100,
+          "hours": 1
+        },
+        {
+          "name": "Rainbow Street",
+          "lat": 31.9497,
+          "lng": 35.9264,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": [
+        "aman"
+      ]
+    },
+    "beirut": {
+      "country": "LB",
+      "names": {
+        "en": "Beirut",
+        "ar": "بيروت",
+        "ckb": "بەیروت"
+      },
+      "lat": 33.8938,
+      "lng": 35.5018,
+      "flight_from_erbil": 260000,
+      "flight_hours": 2,
+      "hotel": [
+        80000,
+        160000
+      ],
+      "food": [
+        35000,
+        70000
+      ],
+      "attractions": [
+        {
+          "name": "Raouche Rocks",
+          "lat": 33.8897,
+          "lng": 35.4706,
+          "fee": 0,
+          "hours": 1
+        },
+        {
+          "name": "National Museum of Beirut",
+          "lat": 33.8786,
+          "lng": 35.5153,
+          "fee": 7000,
+          "hours": 1.5
+        },
+        {
+          "name": "Beirut Corniche",
+          "lat": 33.9005,
+          "lng": 35.4806,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": []
+    },
+    "cairo": {
+      "country": "EG",
+      "names": {
+        "en": "Cairo",
+        "ar": "القاهرة",
+        "ckb": "قاهیرە"
+      },
+      "lat": 30.0444,
+      "lng": 31.2357,
+      "flight_from_erbil": 320000,
+      "flight_hours": 3.5,
+      "hotel": [
+        45000,
+        100000
+      ],
+      "food": [
+        18000,
+        40000
+      ],
+      "attractions": [
+        {
+          "name": "Pyramids of Giza",
+          "lat": 29.9792,
+          "lng": 31.1342,
+          "fee": 21000,
+          "hours": 3
+        },
+        {
+          "name": "Egyptian Museum",
+          "lat": 30.0478,
+          "lng": 31.2336,
+          "fee": 16500,
+          "hours": 2.5
+        },
+        {
+          "name": "Khan el-Khalili",
+          "lat": 30.0477,
+          "lng": 31.2622,
+          "fee": 0,
+          "hours": 2
+        }
+      ],
+      "aliases": []
+    },
+    "tehran": {
+      "country": "IR",
+      "names": {
+        "en": "Tehran",
+        "ar": "طهران",
+        "ckb": "تاران"
+      },
+      "lat": 35.6892,
+      "lng": 51.389,
+      "flight_from_erbil": 230000,
+      "flight_hours": 1.75,
+      "hotel": [
+        40000,
+        85000
+      ],
+      "food": [
+        15000,
+        35000
+      ],
+      "attractions": [
+        {
+          "name": "Golestan Palace",
+          "lat": 35.68,
+          "lng": 51.4204,
+          "fee": 3000,
+          "hours": 2
+        },
+        {
+          "name": "Milad Tower",
+          "lat": 35.7448,
+          "lng": 51.3753,
+          "fee": 10000,
+          "hours": 1.5
+        },
+        {
+          "name": "Tajrish Bazaar",
+          "lat": 35.8043,
+          "lng": 51.4334,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": []
+    },
+    "tbilisi": {
+      "country": "GE",
+      "names": {
+        "en": "Tbilisi",
+        "ar": "تبليسي",
+        "ckb": "تبلیسی"
+      },
+      "lat": 41.7151,
+      "lng": 44.8271,
+      "flight_from_erbil": 335000,
+      "flight_hours": 4,
+      "hotel": [
+        50000,
+        105000
+      ],
+      "food": [
+        25000,
+        45000
+      ],
+      "attractions": [
+        {
+          "name": "Narikala Fortress",
+          "lat": 41.688,
+          "lng": 44.8086,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Abanotubani (Old Town baths)",
+          "lat": 41.688,
+          "lng": 44.8103,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Rustaveli Avenue",
+          "lat": 41.6992,
+          "lng": 44.7987,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": []
+    },
+    "baku": {
+      "country": "AZ",
+      "names": {
+        "en": "Baku",
+        "ar": "باكو",
+        "ckb": "باکۆ"
+      },
+      "lat": 40.4093,
+      "lng": 49.8671,
+      "flight_from_erbil": 375000,
+      "flight_hours": 4,
+      "hotel": [
+        60000,
+        125000
+      ],
+      "food": [
+        28000,
+        55000
+      ],
+      "attractions": [
+        {
+          "name": "Old City (Icherisheher)",
+          "lat": 40.3664,
+          "lng": 49.8336,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Flame Towers",
+          "lat": 40.3594,
+          "lng": 49.8263,
+          "fee": 0,
+          "hours": 1
+        },
+        {
+          "name": "Heydar Aliyev Center",
+          "lat": 40.3959,
+          "lng": 49.8678,
+          "fee": 12900,
+          "hours": 1.5
+        }
+      ],
+      "aliases": []
+    },
+    "doha": {
+      "country": "QA",
+      "names": {
+        "en": "Doha",
+        "ar": "الدوحة",
+        "ckb": "دەوحە"
+      },
+      "lat": 25.2854,
+      "lng": 51.531,
+      "flight_from_erbil": 305000,
+      "flight_hours": 2.5,
+      "hotel": [
+        120000,
+        240000
+      ],
+      "food": [
+        40000,
+        80000
+      ],
+      "attractions": [
+        {
+          "name": "Museum of Islamic Art",
+          "lat": 25.2952,
+          "lng": 51.539,
+          "fee": 20000,
+          "hours": 2
+        },
+        {
+          "name": "Souq Waqif",
+          "lat": 25.2867,
+          "lng": 51.5333,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "The Pearl",
+          "lat": 25.3683,
+          "lng": 51.551,
+          "fee": 0,
+          "hours": 2
+        }
+      ],
+      "aliases": []
+    },
+    "riyadh": {
+      "country": "SA",
+      "names": {
+        "en": "Riyadh",
+        "ar": "الرياض",
+        "ckb": "ڕیاز"
+      },
+      "lat": 24.7136,
+      "lng": 46.6753,
+      "flight_from_erbil": 335000,
+      "flight_hours": 2.5,
+      "hotel": [
+        110000,
+        220000
+      ],
+      "food": [
+        35000,
+        70000
+      ],
+      "attractions": [
+        {
+          "name": "Kingdom Centre Sky Bridge",
+          "lat": 24.7114,
+          "lng": 46.6744,
+          "fee": 27000,
+          "hours": 1
+        },
+        {
+          "name": "Masmak Fortress",
+          "lat": 24.6312,
+          "lng": 46.7133,
+          "fee": 0,
+          "hours": 1.5
+        },
+        {
+          "name": "Diriyah (At-Turaif)",
+          "lat": 24.7337,
+          "lng": 46.5755,
+          "fee": 39000,
+          "hours": 3
+        }
+      ],
+      "aliases": []
+    },
+    "jeddah": {
+      "country": "SA",
+      "names": {
+        "en": "Jeddah",
+        "ar": "جدة",
+        "ckb": "جەددە"
+      },
+      "lat": 21.4858,
+      "lng": 39.1925,
+      "flight_from_erbil": 375000,
+      "flight_hours": 3.5,
+      "hotel": [
+        100000,
+        200000
+      ],
+      "food": [
+        35000,
+        70000
+      ],
+      "attractions": [
+        {
+          "name": "Al-Balad Historic District",
+          "lat": 21.4858,
+          "lng": 39.1868,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Jeddah Corniche",
+          "lat": 21.5994,
+          "lng": 39.1083,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "King Fahd Fountain view",
+          "lat": 21.5149,
+          "lng": 39.1468,
+          "fee": 0,
+          "hours": 1
+        }
+      ],
+      "aliases": [
+        "jedda",
+        "jiddah"
+      ]
+    },
+    "london": {
+      "country": "GB",
+      "names": {
+        "en": "London",
+        "ar": "لندن",
+        "ckb": "لەندەن"
+      },
+      "lat": 51.5074,
+      "lng": -0.1278,
+      "flight_from_erbil": 550000,
+      "flight_hours": 7.5,
+      "hotel": [
+        170000,
+        300000
+      ],
+      "food": [
+        60000,
+        110000
+      ],
+      "attractions": [
+        {
+          "name": "British Museum",
+          "lat": 51.5194,
+          "lng": -0.127,
+          "fee": 0,
+          "hours": 3
+        },
+        {
+          "name": "Tower of London",
+          "lat": 51.5081,
+          "lng": -0.0759,
+          "fee": 64000,
+          "hours": 2.5
+        },
+        {
+          "name": "London Eye",
+          "lat": 51.5033,
+          "lng": -0.1196,
+          "fee": 61000,
+          "hours": 1
+        }
+      ],
+      "aliases": []
+    },
+    "paris": {
+      "country": "FR",
+      "names": {
+        "en": "Paris",
+        "ar": "باريس",
+        "ckb": "پاریس"
+      },
+      "lat": 48.8566,
+      "lng": 2.3522,
+      "flight_from_erbil": 510000,
+      "flight_hours": 7,
+      "hotel": [
+        160000,
+        280000
+      ],
+      "food": [
+        55000,
+        105000
+      ],
+      "attractions": [
+        {
+          "name": "Eiffel Tower",
+          "lat": 48.8584,
+          "lng": 2.2945,
+          "fee": 45000,
+          "hours": 2
+        },
+        {
+          "name": "Louvre Museum",
+          "lat": 48.8606,
+          "lng": 2.3376,
+          "fee": 34000,
+          "hours": 3
+        },
+        {
+          "name": "Notre-Dame Cathedral",
+          "lat": 48.853,
+          "lng": 2.3499,
+          "fee": 0,
+          "hours": 1
+        },
+        {
+          "name": "Montmartre & Sacre-Coeur",
+          "lat": 48.8867,
+          "lng": 2.3431,
+          "fee": 0,
+          "hours": 2
+        }
+      ],
+      "aliases": []
+    },
+    "berlin": {
+      "country": "DE",
+      "names": {
+        "en": "Berlin",
+        "ar": "برلين",
+        "ckb": "بەرلین"
+      },
+      "lat": 52.52,
+      "lng": 13.405,
+      "flight_from_erbil": 465000,
+      "flight_hours": 6.5,
+      "hotel": [
+        120000,
+        220000
+      ],
+      "food": [
+        45000,
+        85000
+      ],
+      "attractions": [
+        {
+          "name": "Brandenburg Gate",
+          "lat": 52.5163,
+          "lng": 13.3777,
+          "fee": 0,
+          "hours": 1
+        },
+        {
+          "name": "Museum Island",
+          "lat": 52.5169,
+          "lng": 13.4019,
+          "fee": 29600,
+          "hours": 3
+        },
+        {
+          "name": "East Side Gallery",
+          "lat": 52.505,
+          "lng": 13.4396,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": []
+    },
+    "rome": {
+      "country": "IT",
+      "names": {
+        "en": "Rome",
+        "ar": "روما",
+        "ckb": "ڕۆما"
+      },
+      "lat": 41.9028,
+      "lng": 12.4964,
+      "flight_from_erbil": 495000,
+      "flight_hours": 6.5,
+      "hotel": [
+        130000,
+        240000
+      ],
+      "food": [
+        45000,
+        85000
+      ],
+      "attractions": [
+        {
+          "name": "Colosseum",
+          "lat": 41.8902,
+          "lng": 12.4922,
+          "fee": 28000,
+          "hours": 2.5
+        },
+        {
+          "name": "Vatican Museums",
+          "lat": 41.9065,
+          "lng": 12.4536,
+          "fee": 31000,
+          "hours": 3
+        },
+        {
+          "name": "Trevi Fountain",
+          "lat": 41.9009,
+          "lng": 12.4833,
+          "fee": 0,
+          "hours": 0.5
+        }
+      ],
+      "aliases": [
+        "roma"
+      ]
+    },
+    "kuala lumpur": {
+      "country": "MY",
+      "names": {
+        "en": "Kuala Lumpur",
+        "ar": "كوالالمبور",
+        "ckb": "کواڵالامپوور"
+      },
+      "lat": 3.139,
+      "lng": 101.6869,
+      "flight_from_erbil": 700000,
+      "flight_hours": 10,
+      "hotel": [
+        50000,
+        110000
+      ],
+      "food": [
+        18000,
+        40000
+      ],
+      "attractions": [
+        {
+          "name": "Petronas Twin Towers",
+          "lat": 3.1579,
+          "lng": 101.7116,
+          "fee": 30400,
+          "hours": 1.5
+        },
+        {
+          "name": "Batu Caves",
+          "lat": 3.2379,
+          "lng": 101.684,
+          "fee": 0,
+          "hours": 2
+        },
+        {
+          "name": "Central Market",
+          "lat": 3.1456,
+          "lng": 101.6955,
+          "fee": 0,
+          "hours": 1.5
+        }
+      ],
+      "aliases": [
+        "kl"
+      ]
+    },
+    "bangkok": {
+      "country": "TH",
+      "names": {
+        "en": "Bangkok",
+        "ar": "بانكوك",
+        "ckb": "بانکۆک"
+      },
+      "lat": 13.7563,
+      "lng": 100.5018,
+      "flight_from_erbil": 650000,
+      "flight_hours": 9,
+      "hotel": [
+        45000,
+        100000
+      ],
+      "food": [
+        16000,
+        38000
+      ],
+      "attractions": [
+        {
+          "name": "Grand Palace",
+          "lat": 13.75,
+          "lng": 100.4913,
+          "fee": 20000,
+          "hours": 2.5
+        },
+        {
+          "name": "Wat Arun",
+          "lat": 13.7437,
+          "lng": 100.4888,
+          "fee": 8000,
+          "hours": 1
+        },
+        {
+          "name": "Chatuchak Weekend Market",
+          "lat": 13.7999,
+          "lng": 100.5503,
+          "fee": 0,
+          "hours": 2.5
+        }
+      ],
+      "aliases": []
+    }
+  }
+}
