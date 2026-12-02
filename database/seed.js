@@ -38,7 +38,7 @@ function tripsFor(i) {
 
 const geo = require('../server/services/geocodeService');
 
-(async () => {
+async function seedDemo({ closeAfter = true } = {}) {
   await ensureSchema();
   const hash = await bcrypt.hash(PASSWORD, 10);
   for (let u = 0; u < users.length; u++) {
@@ -63,5 +63,11 @@ const geo = require('../server/services/geocodeService');
     }
   }
   console.log(`Demo data loaded. Users: ${users.map(u => u.email).join(', ')} (password: ${PASSWORD})`);
-  await db.close();
-})().catch(async err => { console.error('Seeding failed:', err.message); await db.close(); process.exit(1); });
+  if (closeAfter) await db.close();
+}
+
+module.exports = { seedDemo };
+
+if (require.main === module) {
+  seedDemo().catch(async err => { console.error('Seeding failed:', err.message); await db.close(); process.exit(1); });
+}

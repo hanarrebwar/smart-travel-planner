@@ -7,7 +7,8 @@ function sslOption() {
   if (process.env.DB_SSL !== 'true') return undefined;
   // Cloud MySQL services (e.g. Aiven, TiDB Cloud) need TLS. A CA certificate can be given in DB_SSL_CA.
   if (process.env.DB_SSL_CA) return { ca: process.env.DB_SSL_CA.replace(/\\n/g, '\n'), rejectUnauthorized: true };
-  return { rejectUnauthorized: false };
+  // Cloud services such as TiDB Cloud use certificates trusted by Node.js by default
+  return { minVersion: 'TLSv1.2', rejectUnauthorized: true };
 }
 
 // For a MySQL server on this same computer (localhost) the password exchange key may be fetched
