@@ -100,3 +100,13 @@ CREATE TABLE IF NOT EXISTS ai_suggestions (
   CONSTRAINT fk_ai_trip FOREIGN KEY (trip_id) REFERENCES trips(trip_id) ON DELETE CASCADE,
   CONSTRAINT fk_ai_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ADDED (FYP2): log of emails produced while real sending is not configured ("test mailbox"),
+-- kept in the database because cloud hosts do not keep files between requests
+CREATE TABLE IF NOT EXISTS email_log (
+  email_id   INT AUTO_INCREMENT PRIMARY KEY,
+  to_address VARCHAR(150) NOT NULL,
+  subject    VARCHAR(255) NOT NULL,
+  body_html  MEDIUMTEXT NOT NULL,
+  sent_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -28,6 +28,6 @@ exports.deleteUser = async (req, res) => {
 
 exports.stats = async (req, res) => res.json({ stats: await userDAO.stats(), realEmail: email.isRealSmtp() });
 
-exports.testMailbox = async (req, res) => res.json({ realEmail: email.isRealSmtp(), emails: email.listTestMailbox() });
+exports.testMailbox = async (req, res) => res.json({ realEmail: email.isRealSmtp(), emails: await email.listTestMailbox() });
 
 exports.runScheduler = async (req, res) => res.json({ ok: true, result: await scheduler.runOnce() });

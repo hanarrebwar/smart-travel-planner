@@ -53,6 +53,15 @@ While `SMTP_USER` and `SMTP_PASS` are empty in `.env`, no real email is sent. Ev
 
 ---
 
+## Put it online for free (Vercel + TiDB Cloud, no bank card)
+
+* **Database:** a free TiDB Cloud Starter cluster (MySQL-compatible). Set `DB_PORT=4000` and `DB_SSL=true`.
+* **Website:** a free Vercel Hobby project imported from this GitHub repository. `vercel.json` makes Vercel serve `public/` as static pages and run the API (`api/index.js`) as one serverless function. On the first request the tables, the admin account and (with `SEED_DEMO=true`) the demo data are created automatically.
+* **Environment variables in Vercel:** `NODE_ENV=production`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL`, `SEED_DEMO`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `JWT_SECRET`, `CRON_SECRET`, `APP_URL`.
+* **Scheduler:** budget alerts are sent straight away when an expense is saved. Trip and activity reminders run from `/api/cron/run`: Vercel calls it once a day (free plan limit), and a free service such as cron-job.org can call `https://<your-site>/api/cron/run?key=<CRON_SECRET>` every 10 minutes.
+
+---
+
 ## How the main parts map to the FYP1 design
 
 | FYP1 module / use case | Where it is |
@@ -88,7 +97,7 @@ The **smart trip plan** gives a day-by-day schedule: outbound and return flights
 
 The dataset covers 17 countries and 26 cities (Iraq, Turkey, UAE, Jordan, Lebanon, Egypt, Iran, Georgia, Azerbaijan, Qatar, Saudi Arabia, UK, France, Germany, Italy, Malaysia, Thailand) with departures from Erbil, Sulaymaniyah, Baghdad, Basra, Najaf and Duhok. Prices are typical estimates, not live prices.
 
-### Additions to the FYP1 database (nothing removed or renamed)
+### Additions to the FYP1 database (nothing removed or renamed from the six tables)
 
 | Table | Added column | Why |
 |---|---|---|
@@ -100,5 +109,6 @@ The dataset covers 17 countries and 26 cities (Iraq, Turkey, UAE, Jordan, Lebano
 | itinerary_items | `sort_order` | Move up / move down reordering |
 | itinerary_items | `latitude`, `longitude` | Map markers for the location text |
 | itinerary_items | `reminder_sent` | Activity reminder sent once |
+| email_log (new table) | all columns | Test mailbox for emails before real sending is set up (cloud hosts do not keep files) |
 
 `ai_suggestions.suggestion_type` accepts the values from both Table 4.8 (`route_efficiency`) and Table C.9 (`activity`, `general`).

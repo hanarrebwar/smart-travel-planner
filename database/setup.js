@@ -36,7 +36,17 @@ async function ensureSchema() {
   }
 }
 
-module.exports = { ensureSchema };
+// Used when the server starts: schema + admin, and the STD demo data when SEED_DEMO=true
+// (for hosts without a command line, such as Vercel).
+async function prepare() {
+  await ensureSchema();
+  if (process.env.SEED_DEMO === 'true') {
+    const exists = await db.query('SELECT user_id FROM users WHERE email = ?', ['hanar@email.com']);
+    if (!exists.length) await require('./seed').seedDemo({ closeAfter: false });
+  }
+}
+
+module.exports = { ensureSchema, prepare };
 
 if (require.main === module) {
   ensureSchema().then(() => { console.log('Database is ready.'); return db.close(); })

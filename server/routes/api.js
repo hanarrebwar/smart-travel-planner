@@ -76,7 +76,9 @@ r.post('/admin/run-scheduler', requireAuth, requireAdmin, wrap(admin.runSchedule
 
 // Free external "pinger" (e.g. cron-job.org) can call this to run the scheduler when the free host sleeps.
 r.get('/cron/run', wrap(async (req, res) => {
-  if (!process.env.CRON_SECRET || req.query.key !== process.env.CRON_SECRET) return res.status(403).json({ error: 'FORBIDDEN' });
+  const secret = process.env.CRON_SECRET;
+  const ok = secret && (req.query.key === secret || req.headers.authorization === `Bearer ${secret}`);
+  if (!ok) return res.status(403).json({ error: 'FORBIDDEN' });
   res.json({ ok: true, result: await scheduler.runOnce() });
 }));
 

@@ -1,0 +1,8 @@
+{
+  "from": "Smart Travel Planner <no-reply@smart-travel.local>",
+  "to": "hanar@email.com",
+  "subject": "Budget alert: Erbil",
+  "text": "Budget alert for your trip to Erbil: you have spent 530 IQD of your 500 IQD budget (106%), which reached your 100% alert level.\n\nSmart advice: your biggest spending is on accommodation (480 IQD). You are already over budget with 7 day(s) left; try free activities and public transport. Tip: free places to visit in Erbil include Erbil Citadel, Qaysari Bazaar, Sami Abdulrahman Park.",
+  "html": "<div dir=\"ltr\" style=\"font-family:Arial,Tahoma,sans-serif;max-width:560px;margin:auto;border:1px solid #dde3ee;border-radius:10px;overflow:hidden\">\n  <div style=\"background:#1F3864;color:#fff;padding:14px 18px;font-weight:bold\">Smart Travel Planning and Expense Optimization System</div>\n  <div style=\"padding:18px;color:#1b2333;font-size:15px;line-height:1.6\"><p style=\"margin:0 0 12px\">Budget alert for your trip to Erbil: you have spent 530 IQD of your 500 IQD budget (106%), which reached your 100% alert level.</p><p style=\"margin:0 0 12px\">Smart advice: your biggest spending is on accommodation (480 IQD). You are already over budget with 7 day(s) left; try free activities and public transport. Tip: free places to visit in Erbil include Erbil Citadel, Qaysari Bazaar, Sami Abdulrahman Park.</p></div></div>",
+  "sent_at": "2026-12-01T12:25:52.896Z"
+}

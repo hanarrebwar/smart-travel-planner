@@ -34,7 +34,7 @@ function getPool() {
       ...connectionOptions(),
       database: process.env.DB_NAME || 'smart_travel',
       waitForConnections: true,
-      connectionLimit: 10,
+      connectionLimit: process.env.VERCEL ? 3 : 10,
       dateStrings: true, // keep DATE / TIME values as plain strings (no time-zone shifts)
       decimalNumbers: true
     });

@@ -1,15 +1,13 @@
 // SMTPEmailService: sends emails with Nodemailer.
 //
-// While building/testing (no SMTP settings in .env) every email is saved in a local
-// TEST MAILBOX folder instead of being sent. The admin can read these emails in the
+// While building/testing (no SMTP settings in .env) every email is saved in the
+// email_log table (TEST MAILBOX) instead of being sent. The admin can read these emails in the
 // Admin Panel -> "Test mailbox" tab. When SMTP_USER / SMTP_PASS are set (for example a
 // free Gmail account with an App Password) real emails are sent.
-const fs = require('fs');
-const path = require('path');
 const nodemailer = require('nodemailer');
 const { t } = require('../utils/i18n');
 
-const OUTBOX = path.join(__dirname, '..', '..', 'test-mailbox');
+const { query } = require('../config/db');
 let transporter;
 
 function isRealSmtp() {
@@ -49,9 +47,7 @@ async function send({ to, subject, paragraphs, lang = 'en' }) {
   try {
     const info = await getTransporter().sendMail(mail);
     if (!isRealSmtp()) {
-      fs.mkdirSync(OUTBOX, { recursive: true });
-      const file = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.json`;
-      fs.writeFileSync(path.join(OUTBOX, file), JSON.stringify({ ...mail, sent_at: new Date().toISOString() }, null, 2));
+      await query('INSERT INTO email_log (to_address, subject, body_html) VALUES (?, ?, ?)', [to, subject.slice(0, 255), mail.html]);
     }
     return { ok: true, id: info.messageId };
   } catch (err) {
@@ -60,11 +56,9 @@ async function send({ to, subject, paragraphs, lang = 'en' }) {
   }
 }
 
-function listTestMailbox(limit = 50) {
-  if (!fs.existsSync(OUTBOX)) return [];
-  return fs.readdirSync(OUTBOX).filter(f => f.endsWith('.json')).sort().reverse().slice(0, limit)
-    .map(f => { try { return JSON.parse(fs.readFileSync(path.join(OUTBOX, f), 'utf8')); } catch { return null; } })
-    .filter(Boolean);
+async function listTestMailbox(limit = 50) {
+  const rows = await query(`SELECT to_address, subject, body_html, sent_at FROM email_log ORDER BY email_id DESC LIMIT ${Number(limit)}`);
+  return rows.map(r => ({ to: r.to_address, subject: r.subject, html: r.body_html, sent_at: r.sent_at }));
 }
 
 module.exports = { send, isRealSmtp, listTestMailbox };
