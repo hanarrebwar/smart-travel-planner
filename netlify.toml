@@ -1,0 +1,26 @@
+# Netlify settings (free plan). The front end is the /public folder; the Express API is one function.
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "echo 'No build step needed'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  # Files read from disk at run time (database schema) must be shipped with the functions
+  included_files = ["database/**", "server/data/**"]
+
+[functions.daily-reminders]
+  schedule = "0 6 * * *"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/"
+  to = "/login.html"
+  status = 302

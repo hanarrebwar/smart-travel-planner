@@ -62,6 +62,15 @@ While `SMTP_USER` and `SMTP_PASS` are empty in `.env`, no real email is sent. Ev
 
 ---
 
+## Put it online for free (Netlify + TiDB Cloud, no bank card)
+
+* **Database:** the same free TiDB Cloud Starter cluster as above (`DB_PORT=4000`, `DB_SSL=true`). Choose the AWS N. Virginia (us-east-1) region, close to Netlify's functions.
+* **Website:** a free Netlify site imported from this GitHub repository. `netlify.toml` makes Netlify serve `public/` as static pages and run the API (`netlify/functions/api.js`, Express wrapped with serverless-http) as one function. On the first request the tables, the admin account and (with `SEED_DEMO=true`) the demo data are created automatically.
+* **Environment variables in Netlify:** the same list as for Vercel above.
+* **Scheduler:** `netlify/functions/daily-reminders.js` is a free Netlify Scheduled Function that runs the reminders once a day. cron-job.org can still call `https://<your-site>/api/cron/run?key=<CRON_SECRET>` more often.
+
+---
+
 ## How the main parts map to the FYP1 design
 
 | FYP1 module / use case | Where it is |
