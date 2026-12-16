@@ -20,6 +20,10 @@
       const r = await App.api('POST', '/api/auth/login', d);
       // use the language saved in the account unless the visitor picked one on this page
       try { if (!localStorage.getItem('stp_lang') && r.user.preferred_language) localStorage.setItem('stp_lang', r.user.preferred_language); } catch (x) { /* ignore */ }
+      // and save a language picked on this page in the account too, so AI recommendations,
+      // notifications and emails use the same language as the screens
+      const picked = App.getLang();
+      if (picked !== r.user.preferred_language) { try { await App.api('PUT', '/api/profile/language', { language: picked }); } catch (x) { /* not important */ } }
       const next = q.get('next');
       location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard.html';
     } catch (err) {
