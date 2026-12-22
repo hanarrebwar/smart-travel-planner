@@ -34,11 +34,13 @@ function findGaps(items) {
   for (const i of items) (byDay[i.day_number] ||= []).push(i);
   for (const [day, list] of Object.entries(byDay)) {
     const timed = list.filter(i => i.start_time).sort((a, b) => toMin(a.start_time) - toMin(b.start_time));
+    const endOf = i => toMin(i.end_time) ?? toMin(i.start_time);
+    let prev = timed[0]; // the activity that ends latest so far (activities may overlap)
     for (let k = 1; k < timed.length; k++) {
-      const prev = timed[k - 1];
-      const prevEnd = toMin(prev.end_time) ?? toMin(prev.start_time);
+      const prevEnd = endOf(prev);
       const gap = (toMin(timed[k].start_time) - prevEnd) / 60;
       if (gap > RULES.GAP_HOURS) gaps.push({ day: Number(day), hours: gap, a: prev.activity_name, b: timed[k].activity_name });
+      if (endOf(timed[k]) >= prevEnd) prev = timed[k];
     }
   }
   return gaps;
@@ -211,8 +213,10 @@ function buildPlan({ trip, items, lang = 'en' }) {
         totals.local_transport += recommended.cost; saverTotals.local_transport += recommended.cost; dayCost += recommended.cost;
         clock += 90;
       }
-      entries.push({ type: 'checkin', time: fmtTime(clock + 15) });
-      clock += 60;
+      if (nDays > 1) { // no hotel on a day trip
+        entries.push({ type: 'checkin', time: fmtTime(clock + 15) });
+        clock += 60;
+      }
     }
 
     // the traveller's own itinerary items for this day
@@ -267,7 +271,7 @@ function buildPlan({ trip, items, lang = 'en' }) {
       }
     }
 
-    if (isLast && match && flights.mode !== 'none' && nDays > 1) {
+    if (isLast && match && flights.mode !== 'none') {
       const dep = 18 * 60;
       if (flights.mode === 'flight') {
         const cheap = tr.airport_cheap;
