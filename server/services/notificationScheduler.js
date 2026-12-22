@@ -57,8 +57,8 @@ async function tripReminders() {
   return trips.length;
 }
 
-async function activityReminders() {
-  const items = await itineraryDAO.dueForReminder();
+async function activityReminders(hours) {
+  const items = await itineraryDAO.dueForReminder(hours);
   for (const i of items) {
     const lang = i.preferred_language;
     const p = { activity: i.activity_name, day: i.day_number, destination: i.destination, time: i.start_time.slice(0, 5), location: i.location };
@@ -70,7 +70,9 @@ async function activityReminders() {
   return items.length;
 }
 
-async function runOnce() {
+// activityHours: how far ahead activity reminders look. The daily Vercel Cron run uses 24 hours,
+// because with 2 hours it would miss every activity that starts later in the day.
+async function runOnce({ activityHours = 2 } = {}) {
   const result = { budgetAlerts: 0, tripReminders: 0, activityReminders: 0 };
   try {
     for (const trip of await tripDAO.allWithTotals()) {
@@ -79,7 +81,7 @@ async function runOnce() {
       if (r && r.sent) result.budgetAlerts++;
     }
     result.tripReminders = await tripReminders();
-    result.activityReminders = await activityReminders();
+    result.activityReminders = await activityReminders(activityHours);
   } catch (err) {
     console.error('[scheduler] error:', err.message);
     result.error = err.message;

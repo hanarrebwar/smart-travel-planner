@@ -127,6 +127,54 @@ test('TC013 Edit profile', async () => {
   assert.strictEqual((await pw({ current_password: 'Travel@2025', new_password: 'NewPass@123', confirm_password: 'NewPass@123' })).status, 200); // TC013_03
 });
 
+test('Date validation, chronological itinerary order, shorter trip, cron reminders', async () => {
+  const good = { destination: 'Istanbul', start_date: start, end_date: addDays(start, 3), budget: '2000000' };
+  const year = Number(start.slice(0, 4)) + 1;
+  assert.strictEqual((await call('u', 'POST', '/api/trips', { ...good, start_date: `${year}-02-30`, end_date: `${year}-03-05` })).body.error, 'START_DATE_REQUIRED');
+  const id = (await call('u', 'POST', '/api/trips', good)).body.trip.trip_id;
+  const add = b => call('u', 'POST', `/api/trips/${id}/itinerary`, b);
+  await add({ activity_name: 'Late', day_number: 1, start_time: '15:00' });
+  await add({ activity_name: 'No time', day_number: 1 });
+  let r = await add({ activity_name: 'Early', day_number: 1, start_time: '09:00' });
+  const names = () => r.body.items.filter(i => i.day_number === 1).map(i => i.activity_name).join();
+  assert.strictEqual(names(), 'Early,Late,No time');
+  const early = r.body.item_id;
+  r = await call('u', 'PUT', `/api/itinerary/${early}`, { activity_name: 'Early', day_number: 1, start_time: '16:00' });
+  assert.strictEqual(names(), 'Late,Early,No time');
+  r = await call('u', 'POST', `/api/itinerary/${early}/move`, { direction: 'up' });
+  r = await call('u', 'PUT', `/api/itinerary/${early}`, { activity_name: 'Early', day_number: 1, start_time: '16:00', notes: 'x' });
+  assert.strictEqual(names(), 'Early,Late,No time'); // the traveller's own order is kept when the time does not change
+  await add({ activity_name: 'Last day', day_number: 4 });
+  assert.strictEqual((await call('u', 'PUT', `/api/trips/${id}`, { ...good, end_date: addDays(start, 1) })).body.error, 'ITEMS_AFTER_END');
+  assert.strictEqual((await call('u', 'PUT', `/api/trips/${id}`, { ...good, end_date: addDays(start, 5) })).status, 200);
+});
+
+test('AI engine: overlapping activities and day trips', async () => {
+  const engine = require('../server/services/aiRecommendationEngine');
+  const it = (n, a, b) => ({ day_number: 1, activity_name: n, start_time: a, end_time: b });
+  const trip = { destination: 'Istanbul', origin_city: 'Erbil', start_date: start, end_date: start, budget: 100 };
+  const types = items => engine.generate({ trip, items, expenses: [], lang: 'en' }).map(s => s.rule);
+  assert.ok(!types([it('A', '09:00', '15:00'), it('B', '10:00', '11:00'), it('C', '15:30', '16:00')]).includes('R2'));
+  assert.ok(types([it('A', '09:00', '10:00'), it('C', '13:00', '16:00')]).includes('R2'));
+  const plan = engine.buildPlan({ trip, items: [], lang: 'en' });
+  assert.strictEqual(plan.days.reduce((s, d) => s + d.cost, 0), plan.totals.standard); // day costs add up to the total
+});
+
+test('Reminders: daily cron covers the whole day, wrong key refused', async () => {
+  process.env.CRON_SECRET = 'test-secret';
+  const cron = h => fetch(base + '/api/cron/run', { headers: h });
+  assert.strictEqual((await cron({ Authorization: 'Bearer wrong' })).status, 403);
+  const { localDateTime } = require('../server/utils/time');
+  const [day, time] = localDateTime(new Date(Date.now() + 10 * 3600e3)).split(' ');
+  const id = (await call('u', 'POST', '/api/trips', { destination: 'Erbil', start_date: day, end_date: day, budget: '1000' })).body.trip.trip_id;
+  await call('u', 'POST', `/api/trips/${id}/itinerary`, { activity_name: 'Tonight', day_number: 1, start_time: time.slice(0, 5) });
+  const near = await (await fetch(base + '/api/cron/run?key=test-secret')).json();
+  assert.strictEqual(near.result.activityReminders, 0);
+  const daily = await (await cron({ Authorization: 'Bearer test-secret' })).json();
+  assert.strictEqual(daily.result.activityReminders, 1);
+  assert.strictEqual(daily.result.error, undefined);
+});
+
 test('TC016 Admin manage users + TC001_05 deactivated login + TC005 delete trip', async () => {
   const a = await call('a', 'POST', '/api/auth/login', { email: process.env.ADMIN_EMAIL || 'admin@travel.local', password: process.env.ADMIN_PASSWORD || 'Admin@12345' });
   assert.strictEqual(a.status, 200);

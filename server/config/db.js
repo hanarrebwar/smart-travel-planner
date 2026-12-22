@@ -1,5 +1,6 @@
 // Data Storage layer connection (MySQL 8) using a connection pool and prepared statements.
 const mysql = require('mysql2/promise');
+const { utcOffset } = require('../utils/time');
 
 let pool;
 
@@ -38,6 +39,9 @@ function getPool() {
       dateStrings: true, // keep DATE / TIME values as plain strings (no time-zone shifts)
       decimalNumbers: true
     });
+    // TIMESTAMP columns are read in the application time zone. Cloud databases (TiDB) run in UTC,
+    // which would show every notification and email three hours early.
+    pool.on('connection', conn => conn.query(`SET time_zone = '${utcOffset()}'`));
   }
   return pool;
 }

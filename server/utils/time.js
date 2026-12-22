@@ -14,6 +14,12 @@ function localDate(d = new Date()) { const p = parts(d); return `${p.year}-${p.m
 // 'YYYY-MM-DD HH:MM:SS' in the app time zone
 function localDateTime(d = new Date()) { const p = parts(d); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`; }
 
+// UTC offset of the app time zone in the form MySQL expects, e.g. '+03:00'
+function utcOffset(d = new Date()) {
+  const name = new Intl.DateTimeFormat('en-US', { timeZone: TZ(), timeZoneName: 'longOffset' }).formatToParts(d).find(p => p.type === 'timeZoneName').value;
+  return name.replace('GMT', '') || '+00:00';
+}
+
 function addDays(dateStr, n) {
   const d = new Date(dateStr + 'T00:00:00Z');
   d.setUTCDate(d.getUTCDate() + n);
@@ -24,4 +30,4 @@ function daysBetween(a, b) {
   return Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000);
 }
 
-module.exports = { localDate, localDateTime, addDays, daysBetween };
+module.exports = { localDate, localDateTime, utcOffset, addDays, daysBetween };

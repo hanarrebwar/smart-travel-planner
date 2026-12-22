@@ -45,7 +45,9 @@ function money(v, kind) {
 
 function date(v, code, message) {
   const s = (v ?? '').toString().trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || isNaN(new Date(s + 'T00:00:00Z'))) throw new ValidationError(code, message);
+  const d = new Date(s + 'T00:00:00Z');
+  // the last check rejects dates that do not exist, such as 2026-02-30
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || isNaN(d) || d.toISOString().slice(0, 10) !== s) throw new ValidationError(code, message);
   return s;
 }
 

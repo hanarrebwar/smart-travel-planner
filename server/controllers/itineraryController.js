@@ -64,7 +64,7 @@ exports.update = async (req, res) => {
   // keep the stored coordinates when the location text did not change
   if (data.latitude == null && data.location && data.location === item.location) { data.latitude = item.latitude; data.longitude = item.longitude; }
   await withCoords(data, trip);
-  await itineraryDAO.update(item.item_id, data, data.day_number !== item.day_number);
+  await itineraryDAO.update(item.item_id, data, data.day_number !== item.day_number || data.start_time !== item.start_time);
   res.json({ ok: true, geocoded: data.latitude != null, items: await itineraryDAO.listByTrip(trip.trip_id) });
 };
 

@@ -4,7 +4,12 @@ const jwt = require('jsonwebtoken');
 const userDAO = require('../dao/userDAO');
 
 const COOKIE = 'stp_token';
-const secret = () => process.env.JWT_SECRET || 'dev-only-secret-change-me';
+const secret = () => {
+  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+  // Never sign real sessions with a key that is published in the source code
+  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET is not set. Add it to the environment variables of the server.');
+  return 'dev-only-secret-change-me';
+};
 
 function issue(res, user) {
   const token = jwt.sign({ uid: user.user_id, role: user.role }, secret(), { expiresIn: '7d' });

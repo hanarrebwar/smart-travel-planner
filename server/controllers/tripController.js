@@ -5,7 +5,7 @@ const itineraryDAO = require('../dao/itineraryDAO');
 const notificationDAO = require('../dao/notificationDAO');
 const scheduler = require('../services/notificationScheduler');
 const v = require('../utils/validate');
-const { localDate } = require('../utils/time');
+const { localDate, daysBetween } = require('../utils/time');
 
 function readTrip(body) {
   const destination = (body.destination ?? '').toString().trim();
@@ -53,6 +53,11 @@ exports.create = async (req, res) => {
 exports.update = async (req, res) => {
   const trip = await loadTrip(req);
   const data = readTrip(req.body);
+  // a shorter trip must not hide activities planned after the new last day
+  const lastDay = daysBetween(data.start_date, data.end_date) + 1;
+  if (await itineraryDAO.countAfterDay(trip.trip_id, lastDay)) {
+    throw new v.ValidationError('ITEMS_AFTER_END', 'Some activities are planned after the new last day. Move or delete them first.');
+  }
   await tripDAO.update(trip.trip_id, req.user.user_id, data);
   await scheduler.checkBudget(trip.trip_id); // budget or threshold may have changed
   res.json({ ok: true, trip: await tripDAO.findForUser(trip.trip_id, req.user.user_id) });
