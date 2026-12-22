@@ -41,7 +41,7 @@ To stop the website press `Ctrl + C` in the terminal. Next time you only need `n
 | Traveller | hanar@email.com | Travel@2025 |
 | Traveller (Kurdish interface) | ali@email.com | Travel@2025 |
 
-Change the admin password (`ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`) before the site is public.
+These accounts are public. On an online site set your own `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `JWT_SECRET` **before the first start** (the admin account is only created once; afterwards change its password on the Profile page), and set `SEED_DEMO=false` when the demo users are not needed.
 
 ### Emails while testing
 
