@@ -77,9 +77,10 @@ r.post('/admin/run-scheduler', requireAuth, requireAdmin, wrap(admin.runSchedule
 // Free external "pinger" (e.g. cron-job.org) can call this to run the scheduler when the free host sleeps.
 r.get('/cron/run', wrap(async (req, res) => {
   const secret = process.env.CRON_SECRET;
-  const ok = secret && (req.query.key === secret || req.headers.authorization === `Bearer ${secret}`);
+  const daily = req.headers.authorization === `Bearer ${secret}`; // Vercel Cron, once a day
+  const ok = secret && (daily || req.query.key === secret);
   if (!ok) return res.status(403).json({ error: 'FORBIDDEN' });
-  res.json({ ok: true, result: await scheduler.runOnce() });
+  res.json({ ok: true, result: await scheduler.runOnce({ activityHours: daily ? 24 : 2 }) });
 }));
 
 r.get('/health', (req, res) => res.json({ ok: true }));
